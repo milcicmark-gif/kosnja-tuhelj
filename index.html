@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Košnja dvorišta – Tuhelj i okolica</title>
+  <style>
+    :root {
+      --bg: #f4f7f1;
+      --card: #ffffff;
+      --text: #1f2a1f;
+      --muted: #5a675a;
+      --accent: #2f7d32;
+      --accent-dark: #235d26;
+      --border: #d9e2d5;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+      --warn-bg: #fff9e8;
+      --warn-border: #eedc98;
+      --warn-text: #6d5a13;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 96px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e8f4e5, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      line-height: 1.02;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    p { margin: 0 0 12px; }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .badge {
+      background: #eef5eb;
+      color: var(--accent-dark);
+      border: 1px solid #d2e2cc;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      transition: 0.2s ease;
+      cursor: pointer;
+      min-height: 48px;
+      background: white;
+      color: var(--accent-dark);
+      font: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: white; color: var(--accent-dark); }
+    .btn-full { width: 100%; }
+
+    .section {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .list {
+      padding-left: 20px;
+      margin: 10px 0 0;
+    }
+
+    .list li { margin-bottom: 8px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd9cb;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(47, 125, 50, 0.16);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .result {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #eef7eb;
+      border: 1px solid #d3e7cc;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0;
+      color: var(--accent-dark);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .note {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fcfdfb;
+    }
+
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: var(--accent);
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .summary-box {
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 20px 0 24px;
+    }
+
+    a.inline-link {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .grid, .two-col, .steps { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+      .section { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Košnja dvorišta<br>Tuhelj i okolica</h1>
+      <p class="lead">
+        Košnja trave i održavanje okućnica za kuće, vikendice i parcele. Brza okvirna procjena cijene i jednostavan upit bez poziva.
+      </p>
+
+      <div class="note" style="margin-top: 16px; max-width: 760px;">
+        <strong>Procjena za 30 sekundi:</strong> upišite kvadraturu, odaberite teren i stanje dvorišta, a zatim pošaljite upit porukom ili pozivom.
+      </div>
+
+      <div class="badges">
+        <div class="badge">Tuhelj</div>
+        <div class="badge">Klanjec</div>
+        <div class="badge">Kumrovec</div>
+        <div class="badge">Veliko Trgovišće</div>
+        <div class="badge">Ravno i brijeg</div>
+        <div class="badge">Redovno ili zapušteno</div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#kalkulator">Izračunaj okvirnu cijenu</a>
+        <a class="btn btn-secondary" href="#upit">Pošalji upit</a>
+        <a class="btn btn-secondary" href="tel:+385994219660">Nazovi 099 421 9660</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Brz upit bez poziva</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Unesite podatke</h3>
+          <p>Upišite okvirnu kvadraturu, teren i stanje dvorišta za brzu procjenu.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Otvorite WhatsApp</h3>
+          <p>Klikom na gumb otvara se gotova poruka s upisanim podacima, bez dodatnog tipkanja.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Dodajte slike</h3>
+          <p>U istom chatu možete odmah priložiti slike dvorišta i poslati upit.</p>
+        </div>
+      </div>
+      <div class="note">
+        Ne morate zvati ako vam se ne da. Dovoljno je poslati podatke i slike dvorišta, a zatim ide okvirna procjena.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Što radim</h2>
+      <div class="grid">
+        <div>
+          <p>Nudim košnju dvorišta i okućnica, redovno održavanje kroz sezonu te košnju zapuštenih parcela.</p>
+          <ul class="list">
+            <li>ravno i brijeg</li>
+            <li>okućnice kuća i vikendica</li>
+            <li>jednokratno ili redovno održavanje</li>
+            <li>manje i veće površine</li>
+          </ul>
+        </div>
+        <div>
+          <p>Ako niste na lokaciji, po potrebi mogu poslati sliku nakon košnje. To je posebno zgodno za vikendice i kuće za odmor.</p>
+          <div class="note">
+            Ako vam više odgovara poruka nego poziv, dovoljno je poslati podatke i slike dvorišta.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kalkulator">
+      <h2>Kalkulator okvirne cijene</h2>
+      <div class="grid">
+        <div>
+          <div class="field">
+            <label for="sqm">Površina (m²)</label>
+            <input type="number" id="sqm" min="1" placeholder="npr. 1200" />
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="terrain">Teren</label>
+              <select id="terrain">
+                <option value="1">Ravno</option>
+                <option value="1.18">Blagi nagib</option>
+                <option value="1.38">Brijeg</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="state">Stanje</label>
+              <select id="state">
+                <option value="1">Redovno održavano</option>
+                <option value="1.22">Viša trava</option>
+                <option value="1.48">Zapušteno</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="obstacles">Prepreke</label>
+            <select id="obstacles">
+              <option value="1">Otvoreno dvorište</option>
+              <option value="1.14">Nekoliko voćaka / prepreka</option>
+              <option value="1.28">Puno voćaka, ograda i obilazaka</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="button" onclick="calculatePrice()">Izračunaj</button>
+        </div>
+
+        <div>
+          <div class="result">
+            <div class="small">Okvirna procjena</div>
+            <div class="price" id="priceOutput">—</div>
+            <p id="rangeOutput">Unesite podatke za procjenu.</p>
+            <p class="small" id="sqmRateOutput"></p>
+            <p class="small" id="explainOutput"></p>
+          </div>
+
+          <div class="note">
+            Procjena je informativna. Točna cijena ovisi o pristupu terenu, gustoći trave, broju prepreka i stvarnom stanju na lokaciji.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="upit">
+      <h2>Pošalji upit bez poziva</h2>
+      <p>
+        Ispunite osnovne podatke i pošaljite upit porukom. Nakon otvaranja WhatsAppa možete odmah dodati i slike dvorišta.
+      </p>
+
+      <div class="grid">
+        <div>
+          <div class="field">
+            <label for="name">Ime</label>
+            <input type="text" id="name" placeholder="Ime i prezime" />
+          </div>
+
+          <div class="field">
+            <label for="place">Mjesto / adresa</label>
+            <input type="text" id="place" placeholder="npr. Tuhelj" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Broj telefona</label>
+            <input type="text" id="phone" placeholder="npr. 099 123 4567" />
+          </div>
+
+          <div class="field">
+            <label for="mapslink">Google Maps link lokacije (ako ga imate)</label>
+            <input type="text" id="mapslink" placeholder="zalijepite link lokacije" />
+          </div>
+
+          <div class="field">
+            <label for="details">Opis dvorišta</label>
+            <textarea id="details" placeholder="npr. oko 1000 m², brijeg, viša trava, nekoliko voćaka"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label for="files">Slike dvorišta</label>
+            <input type="file" id="files" multiple accept="image/*" />
+            <p class="small">Nakon klika na WhatsApp u istom chatu možete odmah dodati slike dvorišta iz galerije.</p>
+          </div>
+
+          <div class="contact-box">
+            <button class="btn btn-primary btn-full" type="button" onclick="sendWhatsApp()">Pošalji na WhatsApp</button>
+            <button class="btn btn-secondary btn-full" type="button" onclick="sendLocationWhatsApp()">Pošalji moju lokaciju</button>
+            <a class="btn btn-secondary btn-full" href="tel:+385994219660">Nazovi 099 421 9660</a>
+          </div>
+
+          <div class="result" style="margin-top: 16px;">
+            <div class="small">Pregled upita</div>
+            <div class="summary-box" id="summaryOutput">Ispunite polja i pošaljite upit porukom ili pozivom.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Područje rada</h2>
+      <p>Najčešće radim na području: Tuhelj, Klanjec, Kumrovec, Veliko Trgovišće i okolna mjesta po dogovoru.</p>
+      <div class="note">
+        Ako niste sigurni pokrivam li vašu lokaciju, pošaljite upit ili Google Maps link lokacije.
+      </div>
+      <p style="margin-top: 12px;">
+        <a class="inline-link" href="https://www.google.com/maps/search/?api=1&query=Tuhelj" target="_blank" rel="noopener">Otvori područje Tuhelja na Google karti</a>
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Kontakt</h2>
+      <p><strong>Telefon:</strong> <a class="inline-link" href="tel:+385994219660">099 421 9660</a></p>
+      <p><strong>WhatsApp:</strong> <a class="inline-link" href="https://wa.me/385994219660" target="_blank" rel="noopener">Pošalji poruku</a></p>
+      <p><strong>Upit bez poziva:</strong> Podatke možete poslati porukom, a slike zatim dodati u istom WhatsApp chatu.</p>
+    </section>
+
+    <div class="footer">
+      Košnja dvorišta • Tuhelj i okolica
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-secondary" href="tel:+385994219660">Nazovi</a>
+      <button class="btn btn-primary" type="button" onclick="sendWhatsApp()">WhatsApp upit</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '385994219660';
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function calculatePrice() {
+      const sqm = parseFloat(el('sqm').value);
+      const terrain = parseFloat(el('terrain').value);
+      const state = parseFloat(el('state').value);
+      const obstacles = parseFloat(el('obstacles').value);
+
+      const priceOutput = el('priceOutput');
+      const rangeOutput = el('rangeOutput');
+      const explainOutput = el('explainOutput');
+      const sqmRateOutput = el('sqmRateOutput');
+
+      if (!sqm || sqm <= 0) {
+        priceOutput.textContent = '—';
+        rangeOutput.textContent = 'Unesite ispravnu kvadraturu.';
+        explainOutput.textContent = '';
+        sqmRateOutput.textContent = '';
+        return;
+      }
+
+      const baseRate = 0.055;
+      const adjustedRate = baseRate * terrain * state * obstacles;
+      let raw = sqm * adjustedRate;
+
+      if (raw < 40) raw = 40;
+
+      const low = Math.max(40, Math.round((raw * 0.92) / 5) * 5);
+      const high = Math.max(low + 5, Math.round((raw * 1.12) / 5) * 5);
+
+      priceOutput.textContent = low + ' € – ' + high + ' €';
+      rangeOutput.textContent = 'Najčešći raspon za ovakav teren i stanje dvorišta.';
+      sqmRateOutput.textContent = 'Okvirno ' + adjustedRate.toFixed(3) + ' €/m²';
+      explainOutput.textContent = 'Procjena je temeljena na kvadraturi, nagibu, stanju trave i broju prepreka.';
+    }
+
+    function buildInquiryText() {
+      const name = el('name').value.trim();
+      const place = el('place').value.trim();
+      const phone = el('phone').value.trim();
+      const mapslink = el('mapslink').value.trim();
+      const details = el('details').value.trim();
+      const sqm = el('sqm').value.trim();
+      const terrainText = el('terrain').selectedOptions[0].text;
+      const stateText = el('state').selectedOptions[0].text;
+      const obstaclesText = el('obstacles').selectedOptions[0].text;
+      const priceText = el('priceOutput').textContent.trim();
+      const filesCount = el('files').files.length;
+
+      const lines = [
+        'Pozdrav, šaljem upit za košnju.',
+        '',
+        'Ime: ' + (name || '-'),
+        'Mjesto / adresa: ' + (place || '-'),
+        'Telefon: ' + (phone || '-'),
+        'Google Maps link: ' + (mapslink || '-'),
+        'Površina: ' + (sqm ? sqm + ' m²' : '-'),
+        'Teren: ' + terrainText,
+        'Stanje: ' + stateText,
+        'Prepreke: ' + obstaclesText,
+        'Okvirna procjena sa stranice: ' + (priceText && priceText !== '—' ? priceText : '-'),
+        'Opis: ' + (details || '-'),
+        'Broj pripremljenih slika za slanje: ' + filesCount
+      ];
+
+      return lines.join('\n');
+    }
+
+    function refreshSummary() {
+      el('summaryOutput').textContent = buildInquiryText();
+    }
+
+    function sendWhatsApp() {
+      const summary = buildInquiryText();
+      refreshSummary();
+      const message = summary + '\n\nNakon ove poruke dodajem i slike dvorišta.';
+      const encoded = encodeURIComponent(message);
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encoded;
+      window.open(url, '_blank');
+    }
+
+    function sendLocationWhatsApp() {
+      if (!navigator.geolocation) {
+        alert('Geolokacija nije dostupna na ovom uređaju.');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapsLink = 'https://www.google.com/maps?q=' + lat + ',' + lon;
+          const message = 'Pozdrav, šaljem lokaciju dvorišta za košnju.\n\nGoogle Maps lokacija: ' + mapsLink + '\n\nPoslat ću i slike.';
+          const encoded = encodeURIComponent(message);
+          const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encoded;
+          window.open(url, '_blank');
+        },
+        function() {
+          alert('Nije moguće dohvatiti lokaciju.');
+        }
+      );
+    }
+
+    function attachSummaryListeners() {
+      ['name', 'place', 'phone', 'mapslink', 'details', 'sqm', 'terrain', 'state', 'obstacles', 'files'].forEach(function(id) {
+        const node = el(id);
+        if (!node) return;
+        node.addEventListener('input', refreshSummary);
+        node.addEventListener('change', refreshSummary);
+      });
+    }
+
+    function runSmokeTests() {
+      console.assert(typeof calculatePrice === 'function', 'calculatePrice mora postojati');
+      console.assert(typeof buildInquiryText === 'function', 'buildInquiryText mora postojati');
+      console.assert(typeof sendWhatsApp === 'function', 'sendWhatsApp mora postojati');
+      console.assert(typeof sendLocationWhatsApp === 'function', 'sendLocationWhatsApp mora postojati');
+
+      el('sqm').value = '1000';
+      el('terrain').value = '1';
+      el('state').value = '1';
+      el('obstacles').value = '1';
+      calculatePrice();
+
+      console.assert(el('priceOutput').textContent !== '—', 'Kalkulator mora vratiti procjenu');
+      console.assert(buildInquiryText().indexOf('Pozdrav, šaljem upit za košnju.') === 0, 'Upit mora početi pozdravom');
+    }
+
+    attachSummaryListeners();
+    refreshSummary();
+    runSmokeTests();
+  </script>
+</body>
+</html>
